@@ -1,4 +1,166 @@
 /* ============================================================
+   MODAL (AUTH & SEARCH)
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-box {
+  background: var(--color-white, #fff);
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover { color: #333; }
+
+.modal-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.modal-tab {
+  flex: 1;
+  padding: 10px 0;
+  background: none;
+  border: none;
+  font-size: 15px;
+  font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+  color: #999;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.modal-tab.active {
+  color: #183568;
+  border-bottom-color: #183568;
+  font-weight: 700;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e5e5e5;
+  font-size: 14px;
+  font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.auth-form input:focus { border-color: #183568; }
+
+.auth-error   { font-size: 13px; color: #c0392b; min-height: 18px; }
+.auth-success { font-size: 13px; color: #27ae60; min-height: 18px; }
+
+.btn-auth {
+  width: 100%;
+  padding: 13px;
+  background: #183568;
+  color: #fff;
+  border: none;
+  font-size: 14px;
+  font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-auth:hover { background: #0f2448; }
+
+/* 검색 모달 */
+.search-box { max-width: 560px; }
+
+.search-input-wrap {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-input-wrap input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid #e5e5e5;
+  font-size: 15px;
+  font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+  outline: none;
+}
+
+.search-input-wrap input:focus { border-color: #183568; }
+
+.search-input-wrap button {
+  padding: 12px 24px;
+  background: #183568;
+  color: #fff;
+  border: none;
+  font-size: 14px;
+  font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-input-wrap button:hover { background: #0f2448; }
+
+.search-results { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.search-result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: #f9f9f9;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-result-item:hover { background: #eaeef4; }
+
+.result-name  { color: #333; }
+.result-price { color: #183568; font-weight: 700; }
+
+.search-empty,
+.search-loading {
+  font-size: 14px;
+  color: #999;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* ============================================================
    RESET & BASE
    ============================================================ */
 *, *::before, *::after {

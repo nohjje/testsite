@@ -8,6 +8,46 @@
 </head>
 <body>
 
+  <!-- 로그인/회원가입 모달 -->
+  <div id="modal-auth" class="modal-overlay" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="닫기">&times;</button>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="login">로그인</button>
+        <button class="modal-tab" data-tab="register">회원가입</button>
+      </div>
+
+      <!-- 로그인 폼 -->
+      <form id="form-login" class="auth-form">
+        <input type="email" id="login-email" placeholder="이메일" required>
+        <input type="password" id="login-password" placeholder="비밀번호" required>
+        <p class="auth-error" id="login-error"></p>
+        <button type="submit" class="btn-auth">로그인</button>
+      </form>
+
+      <!-- 회원가입 폼 -->
+      <form id="form-register" class="auth-form" hidden>
+        <input type="email" id="reg-email" placeholder="이메일" required>
+        <input type="password" id="reg-password" placeholder="비밀번호 (6자 이상)" required>
+        <p class="auth-error" id="reg-error"></p>
+        <p class="auth-success" id="reg-success"></p>
+        <button type="submit" class="btn-auth">회원가입</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 검색 모달 -->
+  <div id="modal-search" class="modal-overlay" hidden>
+    <div class="modal-box search-box">
+      <button class="modal-close" id="search-close" aria-label="닫기">&times;</button>
+      <div class="search-input-wrap">
+        <input type="text" id="search-input" placeholder="검색어를 입력하세요">
+        <button id="search-submit">검색</button>
+      </div>
+      <ul id="search-results" class="search-results"></ul>
+    </div>
+  </div>
+
   <!-- HEADER -->
   <header id="header">
     <div class="header-top">
@@ -22,8 +62,8 @@
           </a>
         </div>
         <div class="header-util">
-          <a href="#" class="btn-login">login</a>
-          <a href="#" class="btn-search">search</a>
+          <a href="#" class="btn-login" id="btn-login">login</a>
+          <a href="#" class="btn-search" id="btn-search">search</a>
         </div>
       </div>
     </div>
@@ -228,6 +268,8 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/auth.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
